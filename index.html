@@ -4,9 +4,12 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
   <link rel="icon" href="./images/favicon.png?v=3" type="image/png">
+
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
   <title>Jiaqian Li</title>
+
   <style>
     :root {
       --bg: #ffffff;
@@ -63,7 +66,7 @@
 
     nav {
       display: flex;
-      gap: 18px;
+      gap: 8px 18px;
       flex-wrap: wrap;
       font-size: 15px;
     }
@@ -91,22 +94,6 @@
       margin-bottom: 18px;
     }
 
-    .photo-placeholder {
-      width: 220px;
-      height: 220px;
-      border-radius: 6px;
-      background: var(--light);
-      border: 1px solid var(--line);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--muted);
-      text-align: center;
-      padding: 18px;
-      margin-bottom: 18px;
-      font-size: 14px;
-    }
-
     .name {
       font-size: 26px;
       font-weight: 700;
@@ -132,6 +119,7 @@
 
     main section {
       margin-bottom: 34px;
+      scroll-margin-top: 18px;
     }
 
     h1 {
@@ -166,9 +154,11 @@
       margin-bottom: 8px;
     }
 
+    /* Publications and Preprints */
+
     .paper {
       display: grid;
-      grid-template-columns: 280px minmax(0, 1fr);
+      grid-template-columns: min(40%, 280px) minmax(0, 1fr);
       gap: 28px;
       padding: 22px 0;
       border-bottom: 1px solid #eeeeee;
@@ -176,7 +166,7 @@
     }
 
     .paper-thumb {
-      width: 280px;
+      width: 100%;
       height: auto;
       max-height: 170px;
       border-radius: 4px;
@@ -190,8 +180,6 @@
     .paper:last-child {
       border-bottom: none;
     }
-
-    
 
     .venue {
       display: inline-block;
@@ -213,17 +201,18 @@
     }
 
     .paper-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
       font-size: 15px;
-    }
-
-    .paper-links a {
-      margin-right: 10px;
     }
 
     .small-muted {
       color: var(--muted);
       font-size: 14px;
     }
+
+    /* Social Icons */
 
     .social-icons {
       display: flex;
@@ -242,6 +231,36 @@
       color: #0f5fb5;
     }
 
+    /* Education */
+
+    .education-list {
+      list-style-position: outside;
+      padding-left: 20px;
+      margin-top: 0;
+    }
+
+    .education-list li {
+      margin-bottom: 14px;
+    }
+
+    .edu-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 24px;
+      align-items: baseline;
+    }
+
+    .edu-info {
+      flex: 1;
+    }
+
+    .edu-date {
+      white-space: nowrap;
+      color: var(--muted);
+    }
+
+    /* Footer */
+
     footer {
       border-top: 1px solid var(--line);
       margin-top: 36px;
@@ -250,6 +269,21 @@
       font-size: 14px;
     }
 
+    /* Tablet Layout */
+
+    @media (min-width: 781px) and (max-width: 960px) {
+      .layout {
+        grid-template-columns: 220px minmax(0, 1fr);
+        gap: 28px;
+      }
+
+      .paper {
+        gap: 18px;
+      }
+    }
+
+    /* Mobile Layout */
+
     @media (max-width: 780px) {
       header {
         align-items: flex-start;
@@ -257,7 +291,7 @@
       }
 
       .layout {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
         gap: 26px;
       }
 
@@ -265,208 +299,432 @@
         position: static;
       }
 
-      .profile-photo,
-      .photo-placeholder {
+      .profile-photo {
         width: 180px;
         height: 180px;
       }
 
       .paper {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 16px;
       }
 
       .paper-thumb {
         width: 100%;
-        height: 110px;
+        height: auto;
+        max-height: 170px;
       }
+    }
 
-      .education-list {
-        list-style-position: outside;
-        padding-left: 20px;
-        margin-top: 0;
-      }
-
-      .education-list li {
-        margin-bottom: 14px;
-      }
-
+    @media (max-width: 600px) {
       .edu-row {
-        display: flex;
-        justify-content: space-between;
-        gap: 24px;
-        align-items: baseline;
+        flex-direction: column;
+        gap: 2px;
       }
-
-      .edu-info {
-        flex: 1;
-      }
-
-      .edu-date {
-        white-space: nowrap;
-        color: var(--muted);
-      }
-
     }
   </style>
 </head>
+
 <body>
   <div class="container">
+
+    <!-- Header -->
+
     <header>
       <a class="site-title" href="#">Home</a>
+
       <nav>
         <a href="#about">About</a>
         <a href="#news">News</a>
         <a href="#publications">Publications</a>
+        <a href="#preprints">Preprints</a>
         <a href="#education">Education</a>
       </nav>
     </header>
 
     <div class="layout">
+
+      <!-- Sidebar -->
+
       <aside>
-        <!-- Replace this placeholder with your real photo later:
-             <img class="profile-photo" src="images/profile.jpg" alt="Jiaqian Li" />
-        -->
-        <img class="profile-photo" src="images/profile.jpg" alt="Jiaqian Li" />
+        <img
+          class="profile-photo"
+          src="images/profile.jpg"
+          alt="Jiaqian Li"
+        />
 
         <h1 class="name">Jiaqian Li</h1>
-        <p class="role">M.S. Student in Computer Science<br />Brown University</p>
+
+        <p class="role">
+          M.S. Student in Computer Science<br />
+          Brown University
+        </p>
+
         <p class="small-muted">Providence, RI, USA</p>
 
         <div class="social-icons">
-          <a href="mailto:jiaqian_li@brown.edu" aria-label="Email" title="Email">
+
+          <a href="mailto:jiaqian_li@brown.edu"
+             aria-label="Email"
+             title="Email">
             <i class="fa-solid fa-envelope"></i>
           </a>
 
-          <a href="https://scholar.google.com/citations?user=VeYfUsAAAAAJ" target="_blank" rel="noopener" aria-label="Google Scholar" title="Google Scholar">
+          <a href="https://scholar.google.com/citations?user=VeYfUsAAAAAJ"
+             target="_blank"
+             rel="noopener"
+             aria-label="Google Scholar"
+             title="Google Scholar">
             <i class="ai ai-google-scholar"></i>
           </a>
 
-          <a href="https://www.linkedin.com/in/jiaqian-li-009475220/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn">
+          <a href="https://www.linkedin.com/in/jiaqian-li-009475220/"
+             target="_blank"
+             rel="noopener"
+             aria-label="LinkedIn"
+             title="LinkedIn">
             <i class="fa-brands fa-linkedin"></i>
           </a>
+
         </div>
       </aside>
 
       <main>
+
+        <!-- About Me -->
+
         <section id="about">
           <h2>About Me</h2>
+
           <p>
-          I am a second-year M.S. student in Computer Science at <a href="https://www.brown.edu/" target="_blank" rel="noopener">Brown University</a>. My research focuses on understanding and controlling large language models (LLMs). I am broadly interested in interpretability, model control, and reinforcement learning, with the goal of developing more reliable and trustworthy language models and agents.
+            I am a second-year M.S. student in Computer Science at
+            <a href="https://www.brown.edu/" target="_blank" rel="noopener">Brown University</a>.
+            My research focuses on understanding and controlling large language models (LLMs).
+            I am broadly interested in interpretability, model control, and reinforcement learning,
+            with the goal of developing more reliable and trustworthy language models and agents.
           </p>
 
           <p>
-          My work explores how insights into model representations and decision-making can inform more effective post-training and inference-time control. This includes methods for interpreting and steering language models, as well as reinforcement learning approaches for improving the behavior of language models and agents. Ultimately, I aim to build models and agents that generalize reliably, behave safely, and remain controllable in complex environments.
+            My work explores how insights into model representations and decision-making can inform
+            more effective post-training and inference-time control. This includes methods for
+            interpreting and steering language models, as well as reinforcement learning approaches
+            for improving the behavior of language models and agents. Ultimately, I aim to build
+            models and agents that generalize reliably, behave safely, and remain controllable
+            in complex environments.
           </p>
 
           <p>
-          I am currently a research intern at <a href="https://nlp.ucla.edu/" target="_blank" rel="noopener">UCLA NLP</a>, working with Prof. <a href="http://web.cs.ucla.edu/~kwchang/" target="_blank" rel="noopener">Kai-Wei Chang</a> & Prof. <a href="https://violetpeng.github.io/" target="_blank" rel="noopener">Nanyun (Violet) Peng</a>. I also worked closely with Prof. <a href="https://khhuang.me/" target="_blank" rel="noopener">Kuan-Hao Huang</a> at Texas A&amp;M University. Previously, I received my Bachelor's degree in Computer Engineering with First Class Honors from <a href="https://www.ntu.edu.sg/" target="_blank" rel="noopener">Nanyang Technological University</a>, where I was fortunate to be advised by Prof. <a href="https://personal.ntu.edu.sg/wangwy/" target="_blank" rel="noopener">Wenya Wang</a>. <strong>I am happy to collaborate on research in model control, agentic RL, and other exciting problems of NLP and AI.</strong>
+            I am currently a research intern at
+            <a href="https://nlp.ucla.edu/" target="_blank" rel="noopener">UCLA NLP</a>,
+            working with Prof.
+            <a href="http://web.cs.ucla.edu/~kwchang/" target="_blank" rel="noopener">Kai-Wei Chang</a>
+            &amp; Prof.
+            <a href="https://violetpeng.github.io/" target="_blank" rel="noopener">Nanyun (Violet) Peng</a>.
+            I also worked closely with Prof.
+            <a href="https://khhuang.me/" target="_blank" rel="noopener">Kuan-Hao Huang</a>
+            at Texas A&amp;M University. Previously, I received my Bachelor's degree in Computer
+            Engineering with First Class Honors from
+            <a href="https://www.ntu.edu.sg/" target="_blank" rel="noopener">Nanyang Technological University</a>,
+            where I was fortunate to be advised by Prof.
+            <a href="https://personal.ntu.edu.sg/wangwy/" target="_blank" rel="noopener">Wenya Wang</a>.
+            <strong>
+              I am happy to collaborate on research in model control, agentic RL,
+              and other exciting problems of NLP and AI.
+            </strong>
           </p>
         </section>
+
+        <!-- News -->
 
         <section id="news">
           <h2>News</h2>
+
           <ul class="news-list">
-            <li><strong>2026.08</strong>: Two papers are accepted to EMNLP 2026 Main. </li>
-            <li><strong>2026.08</strong>: One paper is accepted to the ECCV 2026 <a href="https://empiricaltheory.github.io/" target="_blank" rel="noopener">ET Workshop</a> and selected for an Oral.</li>
-            <li><strong>2026.06</strong>: One paper is accepted to ECCV 2026. </li>
-            <li><strong>2026.04</strong>: One paper is accepted to ICML 2026. See you in Seoul!</li>
-            <li><strong>2025.08</strong>: One paper is accepted to EMNLP 2025 Main and selected for an Oral.</li>
-            <li><strong>2025.08</strong>: I join Brown University as a Master's student in Computer Science.</li>
+            <li>
+              <strong>2026.08</strong>: Two papers are accepted to EMNLP 2026 Main.
+            </li>
+
+            <li>
+              <strong>2026.08</strong>: One paper is accepted to the ECCV 2026
+              <a href="https://empiricaltheory.github.io/" target="_blank" rel="noopener">ET Workshop</a>
+              and selected for an Oral.
+            </li>
+
+            <li>
+              <strong>2026.06</strong>: One paper is accepted to ECCV 2026.
+            </li>
+
+            <li>
+              <strong>2026.04</strong>: One paper is accepted to ICML 2026. See you in Seoul!
+            </li>
+
+            <li>
+              <strong>2025.08</strong>: One paper is accepted to EMNLP 2025 Main and selected for an Oral.
+            </li>
+
+            <li>
+              <strong>2025.08</strong>: I join Brown University as a Master's student in Computer Science.
+            </li>
           </ul>
         </section>
+
+        <!-- Publications -->
 
         <section id="publications">
           <h2>Publications</h2>
 
+          <!-- ICR -->
+
           <article class="paper">
-            <img class="paper-thumb" src="images/icr.png"/>
+            <img
+              class="paper-thumb"
+              src="images/icr.png"
+              alt="In-Context Routing"
+            />
+
             <div>
               <span class="venue">ICML 2026</span>
-              <h3>Towards Generalizable Implicit In-Context Learning with Attention Routing</h3>
-              <div class="authors"><strong>Jiaqian Li</strong>, Yanshu Li, Ligong Han, Ruixiang Tang, Wenya Wang</div>
+
+              <h3>
+                Towards Generalizable Implicit In-Context Learning with Attention Routing
+              </h3>
+
+              <div class="authors">
+                <strong>Jiaqian Li</strong>, Yanshu Li, Ligong Han,
+                Ruixiang Tang, Wenya Wang
+              </div>
+
               <p class="paper-desc">
-                We propose In-Context Routing, an implicit in-context learning method that captures reusable ICL routing structure and modulates attention logits to simulate few-shot behavior without explicit demonstrations at inference time.
+                We propose In-Context Routing, an implicit in-context learning method
+                that captures reusable ICL routing structure and modulates attention
+                logits to simulate few-shot behavior without explicit demonstrations
+                at inference time.
               </p>
+
               <div class="paper-links">
-                <a href="https://arxiv.org/abs/2509.22854" target="_blank" rel="noopener">arXiv</a>
+                <a href="https://arxiv.org/abs/2509.22854"
+                   target="_blank"
+                   rel="noopener">arXiv</a>
               </div>
             </div>
           </article>
 
+          <!-- TRACES -->
+
           <article class="paper">
-            <img class="paper-thumb" src="images/traces.png"/>
-          
+            <img
+              class="paper-thumb"
+              src="images/traces.png"
+              alt="TRACES"
+            />
+
             <div>
               <span class="venue">EMNLP 2026 Main</span>
-              <h3>TRACES: Proactive Safety Auditing for Multi-Turn LLM Agents via Trajectory-State Modeling</h3>
-              <div class="authors"><strong>Jiaqian Li</strong>, Yanshu Li, Boxuan Zhang, Ruixiang Tang, Kuan-Hao Huang</div>
+
+              <h3>
+                TRACES: Proactive Safety Auditing for Multi-Turn LLM Agents
+                via Trajectory-State Modeling
+              </h3>
+
+              <div class="authors">
+                <strong>Jiaqian Li</strong>, Yanshu Li, Boxuan Zhang,
+                Ruixiang Tang, Kuan-Hao Huang
+              </div>
+
               <p class="paper-desc">
-                We introduce TRACES, a proactive safety auditing framework that models the evolving trajectory state of multi-turn LLM agents to detect unsafe behavior before task completion.
+                We introduce TRACES, a proactive safety auditing framework that
+                models the evolving trajectory state of multi-turn LLM agents to
+                detect unsafe behavior before task completion.
               </p>
+
               <div class="paper-links">
-                <a href="https://arxiv.org/abs/2605.27690" target="_blank" rel="noopener">arXiv</a>
+                <a href="https://arxiv.org/abs/2605.27690"
+                   target="_blank"
+                   rel="noopener">arXiv</a>
+
+                <a href="https://github.com/lab-flair/TRACES"
+                   target="_blank"
+                   rel="noopener">Code</a>
               </div>
             </div>
           </article>
+
+          <!-- SVF -->
+
           <article class="paper">
-            <img class="paper-thumb" src="images/svf.png"/>
+            <img
+              class="paper-thumb"
+              src="images/svf.png"
+              alt="Steering Vector Fields"
+            />
 
             <div>
               <span class="venue">EMNLP 2026 Main</span>
-              <h3>Steering Vector Fields for Context-Aware Inference-Time Control in Large Language Models</h3>
-              <div class="authors"><strong>Jiaqian Li</strong>, Yanshu Li, Kuan-Hao Huang</div>
+
+              <h3>
+                Steering Vector Fields for Context-Aware Inference-Time Control
+                in Large Language Models
+              </h3>
+
+              <div class="authors">
+                <strong>Jiaqian Li</strong>, Yanshu Li, Kuan-Hao Huang
+              </div>
+
               <p class="paper-desc">
-                We introduce Steering Vector Fields, a context-aware framework for inference-time control that adapts steering directions according to local representation geometry.
+                We introduce Steering Vector Fields, a context-aware framework
+                for inference-time control that adapts steering directions
+                according to local representation geometry.
               </p>
+
               <div class="paper-links">
-                <a href="https://arxiv.org/abs/2602.01654" target="_blank" rel="noopener">arXiv</a>
+                <a href="https://arxiv.org/abs/2602.01654"
+                   target="_blank"
+                   rel="noopener">arXiv</a>
+
+                <a href="https://github.com/lab-flair/SVF"
+                   target="_blank"
+                   rel="noopener">Code</a>
               </div>
             </div>
           </article>
 
+          <!-- STARE -->
+
           <article class="paper">
-            <img class="paper-thumb" src="images/stare.jpg"/>
+            <img
+              class="paper-thumb"
+              src="images/stare.jpg"
+              alt="STARE"
+            />
+
             <div>
               <span class="venue">EMNLP 2025 Main (Oral)</span>
-              <h3>STARE at the Structure: Steering ICL Exemplar Selection with Structural Alignment</h3>
-              <div class="authors"><strong>Jiaqian Li</strong>, Qisheng Hu, Jing Li, Wenya Wang</div>
+
+              <h3>
+                STARE at the Structure: Steering ICL Exemplar Selection
+                with Structural Alignment
+              </h3>
+
+              <div class="authors">
+                <strong>Jiaqian Li</strong>, Qisheng Hu, Jing Li, Wenya Wang
+              </div>
+
               <p class="paper-desc">
-                We study structure-aware exemplar selection for in-context learning in complex semantic parsing tasks, and introduce a structural alignment perspective for selecting more effective demonstrations.
+                We study structure-aware exemplar selection for in-context
+                learning in complex semantic parsing tasks, and introduce
+                a structural alignment perspective for selecting more
+                effective demonstrations.
               </p>
+
               <div class="paper-links">
-                <a href="https://arxiv.org/abs/2508.20944" target="_blank" rel="noopener">arXiv</a>
+                <a href="https://arxiv.org/abs/2508.20944"
+                   target="_blank"
+                   rel="noopener">arXiv</a>
               </div>
             </div>
           </article>
 
+          <!-- ICPT -->
+
           <article class="paper">
-          <img class="paper-thumb" src="images/icpt.png"/>
-        
-          <div>
-            <span class="venue">ECCV 2026</span>
-            <h3>Personalize Your Large Vision-language Models With In-context Prompt Tuning</h3>
-            <div class="authors">Yanshu Li, <strong>Jiaqian Li</strong>, Kuai Yu, Xi Xiao, Dongfang Liu, Tianyang Wang, Ruixiang Tang</div>
-            <p class="paper-desc">
-              We introduce In-Context Prompt Tuning, an efficient framework for personalizing large vision-language models by transforming fine-grained visual semantics from reference images into adaptive continuous prompts.
-            </p>
-            <div class="paper-links">
-              <a href="https://arxiv.org/abs/2605.31513" target="_blank" rel="noopener">arXiv</a>
+            <img
+              class="paper-thumb"
+              src="images/icpt.png"
+              alt="In-Context Prompt Tuning"
+            />
+
+            <div>
+              <span class="venue">ECCV 2026</span>
+
+              <h3>
+                Personalize Your Large Vision-language Models
+                With In-context Prompt Tuning
+              </h3>
+
+              <div class="authors">
+                Yanshu Li, <strong>Jiaqian Li</strong>, Kuai Yu,
+                Xi Xiao, Dongfang Liu, Tianyang Wang, Ruixiang Tang
+              </div>
+
+              <p class="paper-desc">
+                We introduce In-Context Prompt Tuning, an efficient framework
+                for personalizing large vision-language models by transforming
+                fine-grained visual semantics from reference images into
+                adaptive continuous prompts.
+              </p>
+
+              <div class="paper-links">
+                <a href="https://arxiv.org/abs/2605.31513"
+                   target="_blank"
+                   rel="noopener">arXiv</a>
+              </div>
             </div>
-          </div>
           </article>
-          
-          
-        
+
+        </section>
+
+        <!-- Preprints -->
+
+        <section id="preprints">
+          <h2>Preprints</h2>
+
+          <!-- MCD -->
+
+          <article class="paper">
+            <img
+              class="paper-thumb"
+              src="images/MCD.png"
+              alt="Multimodal Causal Distillation"
+            />
+
+            <div>
+              <span class="venue">arXiv Preprint 2026</span>
+
+              <h3>
+                MCD: Causal Distillation of Multimodal In-Context Learning
+                in Large Vision-Language Models
+              </h3>
+
+              <div class="authors">
+                Yanshu Li, <strong>Jiaqian Li</strong>, Canran Xiao,
+                Xi Xiao, Tianyang Wang, Yongtai Liu
+              </div>
+
+              <p class="paper-desc">
+                We introduce Multimodal Causal Distillation (MCD) to improve
+                in-context learning in smaller vision-language models.
+                MCD identifies which visual and textual cues drive a teacher’s
+                predictions and trains the student to respond similarly when
+                those cues are retained or removed.
+              </p>
+
+              <div class="paper-links">
+                <a href="https://arxiv.org/abs/2609.39920"
+                   target="_blank"
+                   rel="noopener">arXiv</a>
+              </div>
+            </div>
+          </article>
+
+        </section>
+
+        <!-- Education -->
+
         <section id="education">
           <h2>Education</h2>
+
           <ul class="education-list">
+
             <li>
               <div class="edu-row">
                 <div class="edu-info">
                   <strong>Brown University</strong>, Providence, RI, USA<br />
                   M.S. in Computer Science
                 </div>
-                <div class="edu-date">2025.8–2027.6 (Expected)</div>
+
+                <div class="edu-date">
+                  2025.8–2027.6 (Expected)
+                </div>
               </div>
             </li>
 
@@ -476,18 +734,25 @@
                   <strong>Nanyang Technological University</strong>, Singapore<br />
                   B.Eng. in Computer Engineering, First Class Honors
                 </div>
-                <div class="edu-date">2021.8–2025.6</div>
+
+                <div class="edu-date">
+                  2021.8–2025.6
+                </div>
               </div>
             </li>
+
           </ul>
         </section>
-        
+
       </main>
     </div>
 
+    <!-- Footer -->
+
     <footer>
-      © 2026 Jiaqian Li. Last updated May 2026.
+      © 2026 Jiaqian Li. Last updated Dec 2026.
     </footer>
+
   </div>
 </body>
 </html>
